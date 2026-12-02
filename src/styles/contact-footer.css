@@ -264,3 +264,8 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.contactIcon.contactWhatsApp { color: white; background: #12834c; }
+.contactWhatsApp svg { fill: currentColor; stroke: none; }
+.contactQuick .cta.contactLink { background: #117444; }
+#consulta button:disabled { opacity: .65; cursor: wait; }

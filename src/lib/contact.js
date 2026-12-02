@@ -1,16 +1,9 @@
-// Prepara el borrador en el cliente de correo del visitante.
-export function prepareEmail(event) {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const details = [
-    "Nombre: " + data.get("nombre").trim(),
-    "Correo: " + data.get("email").trim(),
-  ];
-  const phone = data.get("telefono").trim();
-  if (phone) details.push("Teléfono o WhatsApp: " + phone);
-  const body = [...details, "", data.get("idea").trim()].join("\r\n");
-  window.location.href =
-    event.currentTarget.action +
-    "?subject=Consulta%20Klima%20Digital&body=" +
-    encodeURIComponent(body);
+export async function sendInquiry(form) {
+  const response = await fetch("/api/contacto", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(Object.fromEntries(new FormData(form))),
+  });
+  if (response.status === 429) throw new Error("Espera un minuto antes de volver a enviar.");
+  if (!response.ok || !(await response.json()).ok) throw new Error("No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.");
 }

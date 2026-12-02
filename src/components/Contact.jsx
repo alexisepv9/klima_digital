@@ -1,5 +1,26 @@
-import { prepareEmail } from "../lib/contact";
+import { useState } from "react";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { sendInquiry } from "../lib/contact";
 export default function Contact({ message, onMessage }) {
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState("");
+  async function submit(event) {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    setSending(true);
+    setStatus("");
+    try {
+      await sendInquiry(form);
+      form.reset();
+      onMessage("");
+      setStatus("Consulta enviada. Te responderemos al correo que indicaste.");
+    } catch (error) {
+      setStatus(error.message.startsWith("Espera") ? error.message : "No se pudo enviar. Reintenta o contáctanos por WhatsApp.");
+    } finally {
+      setSending(false);
+    }
+  }
   return (
     <section
       className="page contactSection"
@@ -21,17 +42,17 @@ export default function Contact({ message, onMessage }) {
           <h3>Envíanos un mensaje</h3>
           <p>Cuéntanos qué quieres resolver y cómo podemos contactarte.</p>
           <form
-            onSubmit={prepareEmail}
+            onSubmit={submit}
             id="consulta"
-            action="mailto:hola@klimadigital.cl"
+            action="/api/contacto"
             method="post"
-            encType="text/plain"
+            
           >
             <div className="contactFields grid gap-4">
               <label>
                 Nombre completo
                 <input
-                  name="nombre"
+                  name="nombre" maxLength={120}
                   required
                   autoComplete="name"
                   placeholder="Ej. Andrea Soto"
@@ -41,7 +62,7 @@ export default function Contact({ message, onMessage }) {
                 Correo electrónico
                 <input
                   type="email"
-                  name="email"
+                  name="email" maxLength={254}
                   required
                   autoComplete="email"
                   placeholder="Ej. andrea@empresa.cl"
@@ -52,7 +73,7 @@ export default function Contact({ message, onMessage }) {
               Teléfono o WhatsApp (opcional)
               <input
                 type="tel"
-                name="telefono"
+                name="telefono" maxLength={40}
                 autoComplete="tel"
                 placeholder="Ej. +56 9 8765 4321"
               />
@@ -62,44 +83,40 @@ export default function Contact({ message, onMessage }) {
               <textarea
                 value={message}
                 onChange={(event) => onMessage(event.target.value)}
-                name="idea"
+                name="idea" maxLength={4000}
                 rows="4"
                 required
                 placeholder="Cuéntanos qué problema quieres resolver o qué proyecto tienes en mente."
               ></textarea>
             </label>
             <div className="formActions">
-              <p>
-                Se abrirá tu aplicación de correo con la consulta lista para
-                enviar.
-              </p>
-              <button className="cta" type="submit">
-                Preparar consulta →
-              </button>
+              <p role="status">{status || "Tu consulta llegará a hola@klimadigital.cl."}</p>
+              <button className="cta" type="submit" disabled={sending}>{sending ? "Enviando…" : "Enviar consulta →"}</button>
             </div>
           </form>
         </div>
         <div className="contactSide">
           <div className="contactCard contactQuick">
             <div className="contactQuickTitle">
-              <span className="contactIcon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M7 9h10 M7 12h7" />
-                </svg>
-              </span>
+              <span className="contactIcon contactWhatsApp" aria-hidden="true"><WhatsAppIcon /></span>
               <h3>¿Tienes una duda rápida?</h3>
             </div>
             <p>
               Escríbenos para consultar por un plan o conversar sobre tu
               proyecto.
             </p>
-            <a className="cta contactLink" href="mailto:hola@klimadigital.cl">
-              Escríbenos por correo →
+            <a className="cta contactLink" href="https://wa.me/56993934311" target="_blank" rel="noopener noreferrer">
+              Escríbenos por WhatsApp →
             </a>
           </div>
           <div className="contactCard">
             <h3>Datos de contacto</h3>
             <dl className="contactData">
+              <div>
+                <span className="contactIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2 2a13 13 0 0 0 5 5l2-2 5 2v3a2 2 0 0 1-2 2C11 20 4 13 4 5a2 2 0 0 1 2-2Z" /></svg></span>
+                <dt>Teléfono</dt>
+                <dd><a href="tel:+56993934311">+56 9 9393 4311</a></dd>
+              </div>
               <div>
                 <span className="contactIcon" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
@@ -138,3 +155,4 @@ export default function Contact({ message, onMessage }) {
     </section>
   );
 }
+

@@ -1,0 +1,12 @@
+{
+  "name": "klima-digital",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-23",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "send_email": [{ "name": "CONTACT_EMAIL" }],
+  "ratelimits": [{
+    "name": "CONTACT_LIMIT",
+    "namespace_id": "11301",
+    "simple": { "limit": 5, "period": 60 }
+  }]
+}
