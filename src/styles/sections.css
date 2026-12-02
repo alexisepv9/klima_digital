@@ -1,5 +1,5 @@
 .page {
-  padding: clamp(54px, 7vw, 110px) max(7vw, calc((100vw - 1450px) / 2));
+  padding: clamp(54px, 7vw, 110px) var(--page-gutter);
   scroll-margin-top: 12px;
 }
 .page p {

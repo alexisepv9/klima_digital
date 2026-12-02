@@ -22,10 +22,16 @@ export default function Footer() {
               <a href="#inicio">Inicio</a>
             </li>
             <li>
-              <a href="#servicios">Servicios</a>
+              <a href="#servicios">Planes</a>
+            </li>
+            <li>
+              <a href="#soluciones">Soluciones</a>
             </li>
             <li>
               <a href="#nosotros">Nosotros</a>
+            </li>
+            <li>
+              <a href="#proceso">Cómo trabajamos</a>
             </li>
             <li>
               <a href="#contacto">Contacto</a>

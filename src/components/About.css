@@ -1,0 +1,38 @@
+.about-specialties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.about-specialties > div {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-content: center;
+  column-gap: 12px;
+  row-gap: 3px;
+  padding: 14px;
+  background: #faf9f6;
+  border: 1px solid #10192c16;
+  border-radius: 16px;
+}
+
+.about-specialties svg {
+  grid-row: span 2;
+  align-self: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: #10192c;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.about-specialties > div:last-child svg { background: #098e83; }
+.about-specialties dt { font-size: 0.9rem; font-weight: 700; }
+.about-specialties dd { margin: 0; font-size: 0.85rem; color: #46556a; }

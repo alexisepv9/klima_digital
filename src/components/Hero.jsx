@@ -1,17 +1,13 @@
 import GlassArt from "./GlassArt";
+import Benefits from "./Benefits";
 import TypedHeadline from "./TypedHeadline";
 export default function Hero() {
   return (
     <main id="inicio">
       <article>
-        <h1 aria-label="Tu negocio puede vender en línea, recibir consultas y ordenar sus pedidos.">
-          <span className="lead" aria-hidden="true">
-            Tu negocio puede
-          </span>
-          <TypedHeadline />
-        </h1>
-        <p className="intro">Webs y sistemas a medida para pymes chilenas.</p>
-        <div className="actions">
+        <h1>Tu negocio puede</h1>
+        <TypedHeadline />
+        <div className="actions mt-6 md:mt-8">
           <a className="cta" href="#contacto">
             Hablemos de tu negocio →
           </a>
@@ -22,6 +18,7 @@ export default function Hero() {
         alt="Símbolo de Klima en vidrio azul y turquesa"
         src="/imagenes/simbolo.webp"
       />
+      <Benefits />
     </main>
   );
 }

@@ -1,0 +1,28 @@
+.solutions { border-top: 1px solid #12233c12; }
+.solution-card {
+  --accent: #225bdf;
+  padding: clamp(18px, 2.4vw, 32px);
+  background: #fff;
+  border: 1px solid #12233c18;
+  border-radius: 20px;
+}
+.solution-card + .solution-card { margin-top: 16px; }
+.solution-card:nth-of-type(3) { --accent: #087b78; }
+.solution-card:hover, .solution-card:focus-within { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.solution-summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; }
+.solution-number { color: var(--accent); font-weight: 700; align-self: start; padding: 9px 12px; background: #f6f8fa; border-radius: 10px; }
+.solution-summary h3 { margin: 0; font-size: clamp(19px, 2vw, 24px); }
+.solution-summary p { margin: 7px 0 0; max-width: 66ch; color: #475569; }
+.solution-summary button { padding: 10px 16px; border: 1px solid #ccd3db; border-radius: 30px; background: white; font-size: .9rem; white-space: nowrap; }
+.solution-chevron { display: inline-block; width: 7px; height: 7px; margin: 0 0 3px 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.solution-summary button[aria-expanded="true"] .solution-chevron { transform: rotate(225deg); margin-bottom: 0; }
+.solution-details { margin-top: 20px; padding-top: 20px; border-top: 1px solid #12233c18; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.solution-details ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 28px; font-size: .95rem; line-height: 1.45; }
+.solution-details li::marker { color: var(--accent); }
+.solution-details .cta { background: var(--accent); font-size: .95rem; white-space: nowrap; }
+@media (max-width: 760px) {
+  .solution-summary { grid-template-columns: auto 1fr; align-items: start; gap: 12px; }
+  .solution-summary button { grid-column: 2; justify-self: start; }
+  .solution-details { align-items: start; flex-direction: column; }
+  .solution-details ul { grid-template-columns: 1fr; }
+}

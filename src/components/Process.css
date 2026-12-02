@@ -1,0 +1,128 @@
+.work-process {
+  --paper: #fcf9f6;
+  --blue: #225bdf;
+  padding: clamp(60px, 7vw, 112px) var(--page-gutter);
+  border-top: 1px solid #101d3010;
+  background: var(--paper);
+}
+
+.work-process-heading {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.work-process-heading span {
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.work-process-heading h2 {
+  margin: 10px 0 0;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.process-timeline {
+  --marker: 3rem;
+  display: grid;
+  max-width: 40rem;
+  margin: clamp(32px, 5vw, 64px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marker) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.process-timeline li:not(:last-child) {
+  padding-bottom: 32px;
+}
+
+/* Cada tramo une dos marcadores y se ajusta a la altura real del texto. */
+.process-timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--marker) / 2) auto 0 calc(var(--marker) / 2);
+  width: 1px;
+  background: #b9c5d2;
+}
+
+.process-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: 14px;
+  border: 1px solid #b8caef;
+  background: white;
+  box-shadow: 0 0 0 4px var(--paper);
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.process-timeline li:first-child .process-marker,
+.process-timeline li:last-child .process-marker {
+  border-color: transparent;
+  background: #12233c;
+  color: white;
+}
+
+.process-timeline li:last-child .process-marker { background: #087b78; }
+
+@media (hover: hover) {
+  .process-timeline li:not(:first-child):not(:last-child):hover .process-marker {
+    border-color: var(--blue);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .process-marker {
+    transition: transform 180ms ease-out, border-color 180ms ease-out;
+  }
+  .process-timeline li:hover .process-marker {
+    transform: scale(1.05);
+  }
+}
+
+.process-timeline h3 { margin: 2px 0 0; font-size: 1.15rem; line-height: 1.25; }
+.process-timeline p {
+  margin: 8px 0 0;
+  color: #46556a;
+  font-size: 1rem;
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+
+@media (min-width: 64rem) {
+  .process-timeline {
+    --marker: 3.5rem;
+    max-width: 80rem;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .process-timeline li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 16px;
+    text-align: center;
+  }
+  .process-timeline li:not(:last-child) { padding-bottom: 0; }
+  .process-timeline li:not(:last-child)::before {
+    inset: calc(var(--marker) / 2) auto auto 50%;
+    width: 100%;
+    height: 1px;
+  }
+}

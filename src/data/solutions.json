@@ -1,0 +1,39 @@
+[
+  {
+    "id": "sol-1",
+    "title": "Sistemas a medida y Punto de Venta (POS)",
+    "description": "Ordena tus ventas diarias, controla el inventario en tiempo real y reemplaza las planillas manuales por un sistema propio.",
+    "features": [
+      "Control de caja y punto de venta (POS)",
+      "Gestión de inventario y alertas de stock",
+      "Agendamiento de horas y reservas",
+      "Paneles administrativos a medida"
+    ],
+    "selection": "Sistema a medida / POS",
+    "cta": "Cotizar sistema →"
+  },
+  {
+    "id": "sol-2",
+    "title": "Publicidad Digital (Meta & Google Ads)",
+    "description": "Atrae clientes reales hacia tu sitio web o WhatsApp mediante campañas segmentadas y optimizadas por resultados.",
+    "features": [
+      "Campañas segmentadas en Instagram y Facebook",
+      "Anuncios de búsqueda en Google Ads",
+      "Optimización de presupuesto y reportes claros"
+    ],
+    "selection": "Publicidad Digital",
+    "cta": "Impulsar negocio →"
+  },
+  {
+    "id": "sol-3",
+    "title": "Integraciones y Funcionalidades",
+    "description": "Conectamos tu web actual con medios de pago chilenos, sistemas de reservas y automatizaciones de atención.",
+    "features": [
+      "Pasarelas de pago (Webpay, MercadoPago, Flow)",
+      "Reservas online y calendarios sincronizados",
+      "Conexión con WhatsApp API y formularios"
+    ],
+    "selection": "Integraciones y Funcionalidades",
+    "cta": "Consultar integración →"
+  }
+]

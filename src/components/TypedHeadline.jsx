@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
-const words = ["vender en línea.", "recibir consultas.", "ordenar pedidos."];
+const words = [
+  "ordenar pedidos.",
+  "vender en línea.",
+  "automatizar su gestión.",
+  "destacar en internet.",
+];
 export default function TypedHeadline() {
   const ref = useRef(null),
     visible = useInView(ref),
@@ -34,8 +39,11 @@ export default function TypedHeadline() {
     return () => clearTimeout(timer);
   }, [visible, reduced]);
   return (
-    <span ref={ref} className="typed" aria-hidden="true">
-      {reduced ? words[0] : text}
-    </span>
+    <div className="hero-phrase" ref={ref}>
+      <span className="sr-only">{words.join(" ")}</span>
+      {/* Las frases comparten una celda para reservar su altura durante la escritura. */}
+      {words.map(word => <span key={word} className="phrase-size" aria-hidden="true">{word}</span>)}
+      <span className="phrase-text" aria-hidden="true">{reduced ? words[0] : text}</span>
+    </div>
   );
 }

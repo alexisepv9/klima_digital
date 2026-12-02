@@ -1,0 +1,62 @@
+.benefits {
+  grid-column: 1 / -1;
+}
+
+.benefits-grid {
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 20px);
+}
+
+.benefit-card {
+  --accent: #225bdf;
+  --tint: #edf3ff;
+  background: rgb(255 255 255 / 80%);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgb(15 23 42 / 7%);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 18px rgb(15 23 42 / 4%);
+}
+
+.benefit-card:nth-child(even) {
+  --accent: #087b78;
+  --tint: #e7f6f3;
+}
+
+.benefit-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  color: var(--accent);
+  background: var(--tint);
+}
+
+.benefit-icon svg { width: 16px; height: 16px; margin: 0; }
+.benefit-card dt { font-size: 1.125rem; font-weight: 700; }
+.benefit-card dd {
+  margin: 4px 0 0;
+  color: #475569;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@media (hover: hover) {
+  .benefit-card:hover { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .benefit-card { transition: border-color 200ms ease; }
+}
+
+@media (min-width: 40rem) {
+  .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .benefits-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

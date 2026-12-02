@@ -1,27 +1,21 @@
-import { motion, useReducedMotion, useInView } from "motion/react";
-import { useRef } from "react";
-// Anima la ilustración original solo mientras está en pantalla.
+import { useEffect, useRef } from "react";
+import { mountGlass } from "../lib/glassRenderer";
+
 export default function GlassArt({ className, src, alt }) {
-  const ref = useRef(null);
-  const visible = useInView(ref);
-  const reduce = useReducedMotion();
-  const animate = visible && !reduce;
+  const holder = useRef(null);
+  const image = useRef(null);
+  const canvas = useRef(null);
+
+  // La imagen sirve de respaldo si el navegador no admite WebGL.
+  useEffect(() => {
+    canvas.current.hidden = false;
+    return mountGlass(holder.current, image.current, canvas.current);
+  }, [src]);
+
   return (
-    <div ref={ref} className={className}>
-      <motion.img
-        src={src}
-        alt={alt}
-        animate={
-          animate
-            ? { rotate: [0, 1.6, 0], scale: [1, 1.025, 1] }
-            : { rotate: 0, scale: 1 }
-        }
-        transition={{
-          duration: 6,
-          repeat: animate ? Infinity : 0,
-          ease: "easeInOut",
-        }}
-      />
+    <div ref={holder} className={className}>
+      <img ref={image} src={src} alt={alt} />
+      <canvas ref={canvas} aria-hidden="true" className="glass-surface" />
     </div>
   );
 }

@@ -6,7 +6,7 @@ export default function Contact({ message, onMessage }) {
       id="contacto"
       aria-labelledby="contactTitle"
     >
-      <div className="contactIntro">
+      <div className="section-intro">
         <p className="label">Hablemos</p>
         <h2 id="contactTitle">
           Cuéntanos qué te gustaría <em>mejorar de tu negocio</em>

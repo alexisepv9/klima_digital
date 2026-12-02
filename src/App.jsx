@@ -5,6 +5,8 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Services from "./components/Services";
+import Solutions from "./components/Solutions";
+import Process from "./components/Process";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 export default function App() {
@@ -25,8 +27,10 @@ export default function App() {
       </a>
       <Header />
       <Hero />
-      <About />
       <Services onSelect={selectPlan} />
+      <Solutions onSelect={selectPlan} />
+      <About />
+      <Process />
       <Contact message={message} onMessage={setMessage} />
       <Footer />
       <WhatsAppButton />
