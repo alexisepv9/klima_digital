@@ -159,15 +159,6 @@ export default function Contact({ message, onMessage }) {
                 <dt>Ubicación</dt>
                 <dd>Santiago, Chile</dd>
               </div>
-              <div>
-                <span className="contactIcon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z M12 7v5l3 2" />
-                  </svg>
-                </span>
-                <dt>Horario de atención</dt>
-                <dd>Lunes a viernes, de 09:00 a 18:30 h</dd>
-              </div>
             </dl>
           </div>
         </div>
