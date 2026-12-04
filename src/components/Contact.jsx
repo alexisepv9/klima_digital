@@ -125,7 +125,7 @@ export default function Contact({ message, onMessage }) {
               Escríbenos para consultar por un plan o conversar sobre tu
               proyecto.
             </p>
-            <a className="cta contactLink" href="https://wa.me/56993934311" target="_blank" rel="noopener noreferrer">
+            <a className="cta contactLink" href="https://wa.me/56949420392" target="_blank" rel="noopener noreferrer">
               Escríbenos por WhatsApp →
             </a>
           </div>
@@ -135,7 +135,7 @@ export default function Contact({ message, onMessage }) {
               <div>
                 <span className="contactIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2 2a13 13 0 0 0 5 5l2-2 5 2v3a2 2 0 0 1-2 2C11 20 4 13 4 5a2 2 0 0 1 2-2Z" /></svg></span>
                 <dt>Teléfono</dt>
-                <dd><a href="tel:+56993934311">+56 9 9393 4311</a></dd>
+                <dd><a href="tel:+56949420392">+56 9 4942 0392</a></dd>
               </div>
               <div>
                 <span className="contactIcon" aria-hidden="true">
