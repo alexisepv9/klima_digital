@@ -269,3 +269,27 @@
 .contactWhatsApp svg { fill: currentColor; stroke: none; }
 .contactQuick .cta.contactLink { background: #117444; }
 #consulta button:disabled { opacity: .65; cursor: wait; }
+
+.inquiry-toast-region {
+  position: fixed;
+  z-index: 60;
+  inset-inline: 16px;
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 68px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.inquiry-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 16px;
+  border-radius: 14px;
+  background: #103e39;
+  color: white;
+  font-size: 1rem;
+  box-shadow: 0 5px 24px #10192c30;
+  pointer-events: auto;
+}
+.inquiry-toast > span { color: #8ef0cd; }
+.inquiry-toast button { color: inherit; font-size: 22px; width: 36px; height: 36px; }

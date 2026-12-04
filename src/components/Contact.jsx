@@ -1,20 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { sendInquiry } from "../lib/contact";
 export default function Contact({ message, onMessage }) {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
+  const [showToast, setShowToast] = useState(false);
+  useEffect(() => {
+    if (!showToast) return;
+    const timer = window.setTimeout(() => setShowToast(false), 6500);
+    return () => window.clearTimeout(timer);
+  }, [showToast]);
   async function submit(event) {
     event.preventDefault();
     if (sending) return;
     const form = event.currentTarget;
     setSending(true);
+    setShowToast(false);
     setStatus("");
     try {
       await sendInquiry(form);
       form.reset();
       onMessage("");
-      setStatus("Consulta enviada. Te responderemos al correo que indicaste.");
+      setShowToast(true);
     } catch (error) {
       setStatus(error.message.startsWith("Espera") ? error.message : "No se pudo enviar. Reintenta o contáctanos por WhatsApp.");
     } finally {
@@ -27,6 +35,18 @@ export default function Contact({ message, onMessage }) {
       id="contacto"
       aria-labelledby="contactTitle"
     >
+      {createPortal(
+        <div className="inquiry-toast-region" role="status" aria-live="polite">
+          {showToast && (
+            <div className="inquiry-toast">
+              <span aria-hidden="true">✓</span>
+              El formulario se envió correctamente.
+              <button type="button" aria-label="Cerrar aviso" onClick={() => setShowToast(false)}>×</button>
+            </div>
+          )}
+        </div>,
+        document.body
+      )}
       <div className="section-intro">
         <p className="label">Hablemos</p>
         <h2 id="contactTitle">
