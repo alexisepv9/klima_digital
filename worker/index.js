@@ -1,6 +1,6 @@
 import { EmailMessage } from "cloudflare:email";
 
-const inbox = "hola@klimadigital.cl";
+
 const sender = "formulario@klimadigital.cl";
 const reply = (ok, status) => Response.json({ ok }, { status, headers: { "Cache-Control": "no-store" } });
 
@@ -23,6 +23,8 @@ export default {
     if (!nombre.trim() || !idea.trim() || !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email) || /[\r\n]/.test(email)) return reply(false, 400);
 
     // La dirección del visitante solo se usa para responder. El destino es fijo.
+    const inbox = env.CONTACT_INBOX;
+    if (!inbox) return reply(false, 503);
     const text = [nombre, email, telefono, "", idea].join("\r\n");
     const base64 = btoa(String.fromCharCode(...new TextEncoder().encode(text)));
     const mime = [
